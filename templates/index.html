@@ -15,7 +15,7 @@
       </section>
 
       <section class="panel">
-        <form action="{{ url_for('generate') }}" method="post">
+        <form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data">
           <label for="script">剧本文本</label>
           <textarea
             id="script"
@@ -45,6 +45,30 @@
                 {% endfor %}
               </select>
             </div>
+          </div>
+
+          <div class="provider-row">
+            <div>
+              <label for="style">画面风格</label>
+              <select id="style" name="style">
+                {% for preset in styles %}
+                <option value="{{ preset }}" {% if preset == style %}selected{% endif %}>
+                  {{ preset }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="checkbox-field">
+              <label>
+                <input type="checkbox" name="enable_generation" {% if enable_generation %}checked{% endif %} />
+                启用画面生成（关闭则使用 PPT 文本卡片兜底）
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="bgm">BGM（可选）</label>
+            <input id="bgm" name="bgm" type="file" accept="audio/*" />
           </div>
 
           {% if error %}
