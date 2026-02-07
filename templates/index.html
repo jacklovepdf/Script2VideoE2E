@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Script2Video 生成器</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>Script2Video</h1>
+        <p>输入剧本，自动拆分镜头并生成可下载的视频预览。</p>
+      </section>
+
+      <section class="panel">
+        <form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data">
+          <label for="script">剧本文本</label>
+          <textarea
+            id="script"
+            name="script"
+            placeholder="示例：\n第一幕：清晨，城市缓缓苏醒。\n第二幕：主角踏上旅程。"
+            rows="10"
+          >{{ script or '' }}</textarea>
+
+          <div class="provider-row">
+            <div>
+              <label for="image_provider">画面供应商</label>
+              <select id="image_provider" name="image_provider">
+                {% for provider in providers %}
+                <option value="{{ provider }}" {% if provider == image_provider %}selected{% endif %}>
+                  {{ provider }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label for="voice_provider">配音供应商</label>
+              <select id="voice_provider" name="voice_provider">
+                {% for provider in providers %}
+                <option value="{{ provider }}" {% if provider == voice_provider %}selected{% endif %}>
+                  {{ provider }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="provider-row">
+            <div>
+              <label for="style">画面风格</label>
+              <select id="style" name="style">
+                {% for preset in styles %}
+                <option value="{{ preset }}" {% if preset == style %}selected{% endif %}>
+                  {{ preset }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="checkbox-field">
+              <label>
+                <input type="checkbox" name="enable_generation" {% if enable_generation %}checked{% endif %} />
+                启用画面生成（关闭则使用 PPT 文本卡片兜底）
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="bgm">BGM（可选）</label>
+            <input id="bgm" name="bgm" type="file" accept="audio/*" />
+          </div>
+
+          {% if error %}
+          <p class="error">{{ error }}</p>
+          {% endif %}
+
+          <button type="submit">生成视频</button>
+        </form>
+      </section>
+
+      <section class="tips">
+        <h2>小贴士</h2>
+        <ul>
+          <li>每行代表一个镜头，系统会依序生成画面。</li>
+          <li>只有一段文本时，会根据句号自动拆分。</li>
+          <li>生成完成后可直接下载 MP4 文件。</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>生成结果 - Script2Video</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>视频已生成</h1>
+        <p>请在下方预览或下载最终成品。</p>
+      </section>
+
+      <section class="panel preview-panel">
+        <video controls src="{{ url_for('outputs', filename=filename) }}"></video>
+        <div class="actions">
+          <a class="button" href="{{ url_for('outputs', filename=filename) }}">下载 MP4</a>
+          <a class="button ghost" href="{{ url_for('index') }}">再生成一次</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

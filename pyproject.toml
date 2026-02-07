@@ -1,0 +1,12 @@
+[project]
+name = "script2videoe2e"
+version = "0.1.0"
+description = "Script-to-video web app with configurable providers."
+requires-python = ">=3.10"
+dependencies = [
+  "Flask==3.0.3",
+  "Pillow==10.4.0",
+]
+
+[tool.uv]
+dev-dependencies = []
